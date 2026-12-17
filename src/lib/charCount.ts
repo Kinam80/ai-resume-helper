@@ -14,9 +14,9 @@ export function countWithoutSpaces(text: string): number {
 export const RECOMMENDED_MIN = 250
 export const RECOMMENDED_MAX = 500
 
-/** 권장 길이 대비 상태 — 화면에서 색으로만 알려 준다. */
+/** 권장 길이 대비 상태 — 화면에 보여 주는 250~500자 기준과 정확히 맞춘다. */
 export function lengthStatus(count: number): 'short' | 'good' | 'long' {
-  if (count < 150) return 'short'
-  if (count > RECOMMENDED_MAX + 150) return 'long'
+  if (count < RECOMMENDED_MIN) return 'short'
+  if (count > RECOMMENDED_MAX) return 'long'
   return 'good'
 }

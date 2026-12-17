@@ -22,9 +22,14 @@ describe('글자 수', () => {
     expect(countWithoutSpaces('')).toBe(0)
   })
 
-  it('권장 길이 상태', () => {
+  it('권장 길이 상태는 화면의 250~500자 기준과 같다', () => {
     expect(lengthStatus(10)).toBe('short')
+    expect(lengthStatus(172)).toBe('short')
+    expect(lengthStatus(249)).toBe('short')
+    expect(lengthStatus(250)).toBe('good')
     expect(lengthStatus(300)).toBe('good')
+    expect(lengthStatus(500)).toBe('good')
+    expect(lengthStatus(501)).toBe('long')
     expect(lengthStatus(900)).toBe('long')
   })
 })
