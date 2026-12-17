@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AI 이력서 도우미">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f5bff" />
+      <stop offset="1" stop-color="#12b3a8" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)" />
+  <rect x="16" y="12" width="30" height="40" rx="4" fill="#ffffff" opacity="0.96" />
+  <rect x="21" y="19" width="20" height="3" rx="1.5" fill="#2f5bff" />
+  <rect x="21" y="27" width="16" height="2.4" rx="1.2" fill="#9aa8c7" />
+  <rect x="21" y="33" width="20" height="2.4" rx="1.2" fill="#9aa8c7" />
+  <rect x="21" y="39" width="13" height="2.4" rx="1.2" fill="#9aa8c7" />
+  <circle cx="46" cy="45" r="11" fill="#0f172a" />
+  <path d="M41.6 40.4v9.2M46 38.8v12.4M50.4 41.8v6.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+</svg>

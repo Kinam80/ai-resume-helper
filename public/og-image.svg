@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="AI 이력서·자소서 도우미">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1533" />
+      <stop offset="1" stop-color="#123a63" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2f5bff" />
+      <stop offset="1" stop-color="#12b3a8" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect x="80" y="96" width="6" height="88" rx="3" fill="url(#accent)" />
+  <text x="112" y="140" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="30" fill="#9fb4e8">무료 · 저장 없는 AI 도구</text>
+  <text x="112" y="166" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="18" fill="#6d84b8"> </text>
+  <text x="112" y="250" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="74" font-weight="800" fill="#ffffff">AI 이력서·자소서 도우미</text>
+  <text x="112" y="316" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="34" fill="#c9d6f5">경험만 적으면 초안이 완성됩니다</text>
+  <g font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="28" fill="#e8eefc">
+    <text x="112" y="404">① 이력서 한 줄 요약 · 핵심 역량 3</text>
+    <text x="112" y="452">② 성과형 경력 문장 다듬기</text>
+    <text x="112" y="500">③ 자소서 3문항 초안 · 글자 수</text>
+    <text x="112" y="548">④ 면접 예상 질문 5 · 답변 팁</text>
+  </g>
+  <rect x="748" y="352" width="372" height="188" rx="20" fill="#ffffff" opacity="0.94" />
+  <rect x="782" y="392" width="240" height="14" rx="7" fill="#2f5bff" />
+  <rect x="782" y="426" width="304" height="10" rx="5" fill="#c7d2e8" />
+  <rect x="782" y="452" width="284" height="10" rx="5" fill="#c7d2e8" />
+  <rect x="782" y="478" width="200" height="10" rx="5" fill="#c7d2e8" />
+  <rect x="782" y="504" width="120" height="10" rx="5" fill="#12b3a8" />
+</svg>
