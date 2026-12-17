@@ -1,9 +1,9 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
-// GitHub Pages(https://kinam80.github.io/ai-resume-helper/) 에서 그대로 열리도록 base 를 맞춘다.
-// 나중에 resume.hancum.com 도메인을 붙일 때는 `VITE_BASE=/ npm run build` 로 루트 경로 빌드하면 된다.
-const base = process.env.VITE_BASE || '/ai-resume-helper/'
+// 2026-12-18 부터 커스텀 도메인 https://resume.hancum.com/ 이 정식 주소다 — 루트 경로로 빌드한다.
+// (GitHub Pages 프로젝트 주소 kinam80.github.io/ai-resume-helper/ 는 커스텀 도메인으로 넘어간다.)
+const base = process.env.VITE_BASE || '/'
 
 export default defineConfig({
   base,

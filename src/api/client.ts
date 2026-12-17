@@ -1,4 +1,4 @@
-import type { GeneratePayload, Mode, ResumeResult } from '../types'
+import type { GeneratePayload, Mode, RefineKind, ResumeResult } from '../types'
 
 /**
  * 사무실 PC 24시간 서버(office-server-v2)의 이력서 API.
@@ -127,4 +127,58 @@ export async function requestSection(
   mode: Exclude<Mode, 'all'>,
 ): Promise<ResumeResult> {
   return requestGenerate({ ...payload, mode }, undefined)
+}
+
+export interface RefinePayload {
+  text: string
+  kind: RefineKind
+  job_title?: string
+  tone?: string
+  target_chars?: number
+}
+
+/**
+ * `POST /api/resume/refine` — 자소서 문단·경력 문장 한 토막만 다시 다듬는다.
+ * 사실·수치는 그대로 두고 표현만 고친 결과 본문을 돌려받는다.
+ */
+export async function requestRefine(payload: RefinePayload): Promise<string> {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
+  try {
+    let response: Response
+    try {
+      response = await fetch(`${API_BASE}/api/resume/refine`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      })
+    } catch (error) {
+      if ((error as Error)?.name === 'AbortError') {
+        throw new ApiError('다듬는 데 시간이 너무 오래 걸려 멈췄습니다. 잠시 뒤 다시 눌러 주세요.', 'timeout')
+      }
+      throw new ApiError('AI 서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.', 'network')
+    }
+
+    let body: (ServerBody & { text?: string; detail?: unknown }) = {}
+    try {
+      body = await response.json()
+    } catch {
+      body = {}
+    }
+    if (!response.ok || body.ok === false) {
+      const message =
+        typeof body.message === 'string' && body.message.trim()
+          ? body.message
+          : response.status === 429
+            ? '요청이 너무 많습니다. 잠시(1분쯤) 뒤 다시 눌러 주세요.'
+            : 'AI가 글을 다듬지 못했습니다. 잠시 뒤 다시 눌러 주세요.'
+      throw new ApiError(message, String(body.error ?? 'http_error'), response.status)
+    }
+    const text = String(body.text ?? '').trim()
+    if (!text) throw new ApiError('AI가 빈 답을 보냈습니다. 다시 눌러 주세요.', 'empty_refine')
+    return text
+  } finally {
+    clearTimeout(timer)
+  }
 }
