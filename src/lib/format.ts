@@ -66,3 +66,19 @@ export async function copyText(text: string): Promise<boolean> {
     return false
   }
 }
+
+/** 목적격 조사 — '이력서 한 줄 요약을', '전체 내용을' 처럼 받침에 맞춰 붙인다. */
+export function objectParticle(word: string): string {
+  const trimmed = (word ?? '').trim()
+  if (!trimmed) return '을(를)'
+  const code = trimmed.charCodeAt(trimmed.length - 1)
+  if (code >= 0xac00 && code <= 0xd7a3) {
+    return (code - 0xac00) % 28 !== 0 ? '을' : '를'
+  }
+  // 숫자로 끝나면 읽는 소리로 판단한다(0·1·3·6·7·8은 받침 있음).
+  const digit = trimmed[trimmed.length - 1]
+  if (digit >= '0' && digit <= '9') {
+    return '013678'.includes(digit) ? '을' : '를'
+  }
+  return '을(를)'
+}

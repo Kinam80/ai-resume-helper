@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { ResumeResult } from '../types'
-import { bulletsText, copyText, fullText, lettersText, questionsText, summaryText } from './format'
+import { bulletsText, copyText, fullText, lettersText, objectParticle, questionsText, summaryText } from './format'
 
 const RESULT: ResumeResult = {
   summary: { headline: '결제 안정성을 증명한 개발자', strengths: ['결제 안정화', '장애 대응', '지표 관리'] },
@@ -48,6 +48,16 @@ describe('복사용 글 만들기', () => {
   it('편집한 자소서 본문을 그대로 쓴다', () => {
     const edited = fullText({ ...RESULT, coverLetter: [{ ...RESULT.coverLetter[0], body: '내가 고친 문장입니다.' }] })
     expect(edited).toContain('내가 고친 문장입니다.')
+  })
+
+  it('목적격 조사는 받침에 맞춰 붙는다', () => {
+    expect(objectParticle('전체 내용')).toBe('을')
+    expect(objectParticle('직무역량')).toBe('을')
+    expect(objectParticle('자기소개서')).toBe('를')
+    expect(objectParticle('이력서 한 줄 요약 & 핵심 역량')).toBe('을')
+    expect(objectParticle('3')).toBe('을')
+    expect(objectParticle('2')).toBe('를')
+    expect(objectParticle('')).toBe('을(를)')
   })
 
   it('빈 글은 복사하지 않는다', async () => {

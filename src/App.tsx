@@ -5,7 +5,7 @@ import ResultView from './components/ResultView'
 import PrintSheet from './components/PrintSheet'
 import { ApiError, requestGenerate, requestSection } from './api/client'
 import { exampleFor, INITIAL_FORM } from './lib/examples'
-import { copyText, fullText } from './lib/format'
+import { copyText, fullText, objectParticle } from './lib/format'
 import type { FormState, Mode, ResumeResult } from './types'
 
 type SectionMode = Exclude<Mode, 'all'>
@@ -138,7 +138,7 @@ export default function App() {
   const handleCopy = useCallback(
     async (text: string, label: string) => {
       const ok = await copyText(text)
-      showToast(ok ? `${label}을(를) 복사했습니다` : '복사하지 못했습니다. 글을 직접 선택해 주세요')
+      showToast(ok ? `${label}${objectParticle(label)} 복사했습니다` : '복사하지 못했습니다. 글을 직접 선택해 주세요')
     },
     [showToast],
   )
