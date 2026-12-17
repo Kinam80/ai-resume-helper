@@ -48,6 +48,8 @@ export interface ResumeResult {
   model: string
   elapsedMs: number
   missing: string[]
+  /** 입력에 없던 숫자 — AI가 지어낸 실적일 수 있어 화면에서 경고한다. */
+  unverifiedNumbers: string[]
 }
 
 export interface GeneratePayload {

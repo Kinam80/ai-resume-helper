@@ -90,6 +90,15 @@ export default function ResultView({ result, letters, onLetterChange, onRegenera
         </span>
       </div>
 
+      {result.unverifiedNumbers.length ? (
+        <p className="notice notice-number" role="status">
+          <b>입력에 없던 수치가 보입니다: {result.unverifiedNumbers.join(', ')}</b>
+          <br />
+          AI가 만들어 낸 숫자일 수 있습니다. 그대로 내면 사실과 달라질 수 있으니, 지원서에 쓰기 전에 실제 수치로
+          고치거나 지워 주세요.
+        </p>
+      ) : null}
+
       {summary ? (
         <article className="card result-card">
           <SectionHead

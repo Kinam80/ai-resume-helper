@@ -34,6 +34,7 @@ interface ServerBody {
   model?: string
   elapsed_ms?: number
   missing?: string[]
+  unverified_numbers?: string[]
 }
 
 export function toResult(body: ServerBody): ResumeResult {
@@ -63,6 +64,7 @@ export function toResult(body: ServerBody): ResumeResult {
     model: String(body.model ?? ''),
     elapsedMs: Number(body.elapsed_ms ?? 0),
     missing: (body.missing ?? []).map(String),
+    unverifiedNumbers: (body.unverified_numbers ?? []).map(String),
   }
 }
 

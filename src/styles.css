@@ -784,6 +784,14 @@ textarea {
   padding: 8px 11px;
 }
 
+.notice-number {
+  margin: 0 0 14px;
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #8a4b0f;
+  line-height: 1.65;
+}
+
 .notice {
   margin: 16px 0 0;
   padding: 12px 14px;

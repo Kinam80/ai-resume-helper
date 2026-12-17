@@ -117,6 +117,8 @@ export default function App() {
             source: data.source || current.source,
             model: data.model || current.model,
             elapsedMs: data.elapsedMs || current.elapsedMs,
+            // 다시 쓴 카드에서 새로 생긴 수치 경고는 더하고, 고쳐서 사라진 경고는 그대로 둔다(안전한 쪽).
+            unverifiedNumbers: Array.from(new Set([...current.unverifiedNumbers, ...data.unverifiedNumbers])),
           }
           return merged
         })

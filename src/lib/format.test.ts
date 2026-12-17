@@ -12,6 +12,7 @@ const RESULT: ResumeResult = {
   model: 'gemini-2.5-flash',
   elapsedMs: 21000,
   missing: [],
+  unverifiedNumbers: [],
 }
 
 describe('복사용 글 만들기', () => {

@@ -17,6 +17,7 @@ const SERVER_BODY = {
   elapsed_ms: 21500,
   profile: { job_title: '백엔드 개발자', company: '네이버', career_level: '경력', tone: '성과중심' },
   missing: [],
+  unverified_numbers: [],
   summary: {
     headline: '결제 안정성을 숫자로 증명해 온 백엔드 개발자',
     strengths: ['결제 API 안정화', '장애 대응 자동화', '운영 지표 관리'],
@@ -249,6 +250,30 @@ describe('생성과 결과', () => {
 
     const body = JSON.parse(String(fetchMock.mock.calls[1][1].body))
     expect(body.mode).toBe('summary')
+  })
+
+  it('입력에 없던 수치가 오면 지원서에 쓰기 전에 확인하라고 알려 준다', async () => {
+    const user = setupUser()
+    const { container } = render(<App />)
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse({
+        ...SERVER_BODY,
+        unverified_numbers: ['99.9%', '90%'],
+        polished_bullets: [
+          { original: '결제 서버 3년 운영', polished: '결제 서버 3년 운영, 가용성 99.9% 유지' },
+        ],
+      }),
+    )
+    await fillRequired(user)
+    await user.click(ui().getByRole('button', { name: /이력서·자소서 초안 만들기/ }))
+    const warning = await ui().findByText(/AI가 만들어 낸 숫자일 수 있습니다/)
+    expect(warning).toHaveTextContent('입력에 없던 수치가 보입니다')
+    expect(warning).toHaveTextContent('99.9%')
+    expect(warning).toHaveTextContent('90%')
+    expect(warning).toHaveTextContent('실제 수치로')
+    // 경고는 지원서 본문(인쇄물)에는 들어가지 않는다.
+    const sheet = container.querySelector('.print-sheet') as HTMLElement
+    expect(sheet.textContent).not.toContain('입력에 없던 수치')
   })
 
   it('서버가 보낸 한국어 안내문을 그대로 보여 준다', async () => {
