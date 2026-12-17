@@ -393,10 +393,12 @@ export default function App() {
           setTemplate(null)
         }
 
-        if (text && !form.experience.trim()) {
+        // 회사 양식(채울 칸이 있는 파일)은 라벨 글만 있으므로 '내 경험'을 건드리지 않는다.
+        const looksLikeResume = !isTemplate || inspected.slots.length === 0
+        if (text && looksLikeResume && !form.experience.trim()) {
           patchForm({ experience: text.slice(0, 4000) })
           setImportNotice(`${file.name}에서 ${text.length.toLocaleString()}자를 읽어 '내 경험' 칸에 넣었습니다.`)
-        } else if (text) {
+        } else if (text && looksLikeResume) {
           setImportNotice(
             `${file.name}에서 ${text.length.toLocaleString()}자를 읽었습니다. '내 경험' 칸에 이미 글이 있어 그대로 두었습니다 — 아래 '읽은 글을 내 경험에 넣기'로 바꿀 수 있습니다.`,
           )

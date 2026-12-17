@@ -315,7 +315,9 @@ describe('v1.1.0 — 올린 양식에 채우기', () => {
     await ui().findByText('회사지원서.docx')
     expect(document.querySelector('.template-slots')?.textContent).toContain('지원동기')
     expect(ui().getByText(/채울 칸 4개를 찾았습니다/)).toBeInTheDocument()
-    // 파일에서 읽은 글이 '내 경험' 칸에 들어간다(비어 있던 경우)
+    // 회사 양식은 라벨 글만 있어 '내 경험'을 덮어쓰지 않는다 — 읽은 글은 버튼으로 넣는다.
+    expect((ui().getByPlaceholderText(/했던 일을 편하게 적어 주세요/) as HTMLTextAreaElement).value).toBe('')
+    await user.click(ui().getByRole('button', { name: '읽은 글을 내 경험에 넣기' }))
     expect((ui().getByPlaceholderText(/했던 일을 편하게 적어 주세요/) as HTMLTextAreaElement).value).toContain('입사 지원서')
 
     await user.type(ui().getByPlaceholderText('예) 백엔드 개발자'), '백엔드 개발자')
