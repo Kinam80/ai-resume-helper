@@ -1,5 +1,8 @@
-import type { CareerLevel, FormState, Tone } from '../types'
+import type { CareerLevel, CoverPrompt, FormState, TemplateStyle, Tone } from '../types'
 import { countWithSpaces } from '../lib/charCount'
+import { JOB_PRESETS } from '../lib/examples'
+import { STYLES } from '../lib/prompts'
+import PromptEditor from './PromptEditor'
 
 const CAREER_LEVELS: CareerLevel[] = ['신입', '경력']
 const TONES: Tone[] = ['깔끔', '성과중심', '진솔']
@@ -12,13 +15,34 @@ const TONE_HINT: Record<Tone, string> = {
 interface Props {
   form: FormState
   onChange: (patch: Partial<FormState>) => void
+  prompts: CoverPrompt[]
+  onPromptsChange: (next: CoverPrompt[]) => void
+  style: TemplateStyle
+  onStyleChange: (style: TemplateStyle) => void
+  onJobPreset: (index: number) => void
   onExample: () => void
   onSubmit: () => void
   loading: boolean
   error: string
+  importNotice: string
+  onDismissNotice: () => void
 }
 
-export default function InputPanel({ form, onChange, onExample, onSubmit, loading, error }: Props) {
+export default function InputPanel({
+  form,
+  onChange,
+  prompts,
+  onPromptsChange,
+  style,
+  onStyleChange,
+  onJobPreset,
+  onExample,
+  onSubmit,
+  loading,
+  error,
+  importNotice,
+  onDismissNotice,
+}: Props) {
   const experienceCount = countWithSpaces(form.experience)
   return (
     <section className="card input-card" aria-labelledby="step1-title">
@@ -32,6 +56,21 @@ export default function InputPanel({ form, onChange, onExample, onSubmit, loadin
           </svg>
           예시 채우기
         </button>
+      </div>
+
+      <div className="job-chips" role="group" aria-label="직무별 빠른 예시">
+        <span className="job-chips-label">직무별 예시</span>
+        {JOB_PRESETS.map((preset, index) => (
+          <button
+            key={preset.label}
+            type="button"
+            className={form.jobTitle === preset.jobTitle ? 'chip chip-xs chip-on' : 'chip chip-xs'}
+            onClick={() => onJobPreset(index)}
+            disabled={loading}
+          >
+            {preset.label}
+          </button>
+        ))}
       </div>
 
       <div className="field-grid">
@@ -112,10 +151,42 @@ export default function InputPanel({ form, onChange, onExample, onSubmit, loadin
         </div>
       </div>
 
+      <div className="field">
+        <span className="field-label" id="style-label">
+          출력 양식 <span className="optional">미리보기·워드·인쇄에 함께 적용</span>
+        </span>
+        <div className="style-grid" role="radiogroup" aria-labelledby="style-label">
+          {STYLES.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="radio"
+              aria-checked={style === item.id}
+              className={style === item.id ? 'style-card style-card-on' : 'style-card'}
+              onClick={() => onStyleChange(item.id)}
+              disabled={loading}
+            >
+              <b>{item.name}</b>
+              <span>{item.description}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <PromptEditor prompts={prompts} onChange={onPromptsChange} disabled={loading} />
+
       <label className="field field-wide">
         <span className="field-label">
           내 경험 · 기존 글 <b className="required">필수</b>
         </span>
+        {importNotice ? (
+          <div className="import-notice" role="status">
+            <span>{importNotice}</span>
+            <button type="button" className="mini-button" onClick={onDismissNotice}>
+              닫기
+            </button>
+          </div>
+        ) : null}
         <textarea
           value={form.experience}
           onChange={(event) => onChange({ experience: event.target.value })}

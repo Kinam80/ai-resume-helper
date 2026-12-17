@@ -66,6 +66,7 @@ function setupUser() {
 }
 
 beforeEach(() => {
+  window.localStorage.clear()
   fetchMock = vi.fn().mockResolvedValue(jsonResponse(SERVER_BODY))
   vi.stubGlobal('fetch', fetchMock)
   window.print = vi.fn()
@@ -94,7 +95,7 @@ describe('첫 화면', () => {
   it('개인정보 저장 안 함 배지와 버전 배지를 보여 준다', () => {
     render(<App />)
     expect(ui().getByText('입력한 내용은 서버에 저장되지 않습니다')).toBeInTheDocument()
-    expect(ui().getByLabelText('버전 1.0.0')).toBeInTheDocument()
+    expect(ui().getByLabelText('버전 1.1.0')).toBeInTheDocument()
     expect(ui().getByRole('button', { name: /이력서·자소서 초안 만들기/ })).toBeInTheDocument()
   })
 
@@ -141,9 +142,11 @@ describe('생성과 결과', () => {
     expect(ui().getByText('결제 API 안정화')).toBeInTheDocument()
     expect(ui().queryByText('장애 확인 시간 단축')).toBeNull() // 원문 요약만 남는다
     expect(ui().getByText(/원문 요약 · 결제 서버 3년 운영/)).toBeInTheDocument()
-    expect(ui().getByText(/지원동기/)).toBeInTheDocument()
-    expect(ui().getByText(/직무역량/)).toBeInTheDocument()
-    expect(ui().getByText(/입사 후 포부/)).toBeInTheDocument()
+    const letterList = document.querySelector('.letter-list') as HTMLElement
+    expect(letterList).toBeTruthy()
+    expect(letterList.textContent).toContain('지원동기')
+    expect(letterList.textContent).toContain('직무역량')
+    expect(letterList.textContent).toContain('입사 후 포부')
     expect(ui().getByText('결제 실패를 줄인 과정을 설명해 주세요.')).toBeInTheDocument()
     expect(ui().getByText(/문제-원인-조치-결과 순서로/)).toBeInTheDocument()
   })
@@ -182,7 +185,7 @@ describe('생성과 결과', () => {
     render(<App />)
     await generate(user)
 
-    const summaryCard = ui().getByText('이력서 한 줄 요약 & 핵심 역량').closest('.result-card') as HTMLElement
+    const summaryCard = ui().getByText('한 줄 소개 & 핵심 역량').closest('.result-card') as HTMLElement
     await user.click(within(summaryCard).getByRole('button', { name: '복사' }))
     await waitFor(() => expect(writeText).toHaveBeenCalled())
     expect(writeText.mock.calls[0][0]).toContain('결제 안정성을 숫자로 증명해 온 백엔드 개발자')
@@ -207,7 +210,7 @@ describe('생성과 결과', () => {
     const user = setupUser()
     render(<App />)
     await generate(user)
-    await user.click(ui().getByRole('button', { name: '인쇄 / PDF 저장' }))
+    await user.click(ui().getByRole('button', { name: '인쇄 / PDF' }))
     expect(window.print).toHaveBeenCalledTimes(1)
   })
 
@@ -239,13 +242,13 @@ describe('생성과 결과', () => {
       }),
     )
 
-    const summaryCard = ui().getByText('이력서 한 줄 요약 & 핵심 역량').closest('.result-card') as HTMLElement
+    const summaryCard = ui().getByText('한 줄 소개 & 핵심 역량').closest('.result-card') as HTMLElement
     await user.click(within(summaryCard).getByRole('button', { name: '이 항목만 다시' }))
 
     await ui().findByText('다시 쓴 한 줄 소개입니다')
     expect(ui().getByText('새 역량 하나')).toBeInTheDocument()
     // 다른 카드는 그대로
-    expect(ui().getByText(/지원동기/)).toBeInTheDocument()
+    expect(document.querySelector('.letter-list')?.textContent).toContain('지원동기')
     expect(ui().getByText('결제 실패를 줄인 과정을 설명해 주세요.')).toBeInTheDocument()
 
     const body = JSON.parse(String(fetchMock.mock.calls[1][1].body))
