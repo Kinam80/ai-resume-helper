@@ -165,6 +165,7 @@ textarea {
 
 .flow {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin: 0;
   padding: 0;
@@ -176,6 +177,8 @@ textarea {
 .flow li {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
   gap: 5px;
   padding: 4px 10px;
   border-radius: 999px;
@@ -890,6 +893,54 @@ textarea {
 @media (max-width: 680px) {
   .site-header {
     padding: 20px 16px 4px;
+  }
+
+  /* 좁은 화면에서는 단계 칩과 카드 머리(제목·배지·버튼)가 글자를 쪼개지 않게 줄을 바꾼다. */
+  .flow {
+    font-size: 11.5px;
+    gap: 5px;
+  }
+
+  .flow li {
+    padding: 3px 9px;
+  }
+
+  .step-head {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .step-head h2,
+  .step-head h2#history-title {
+    font-size: 16px;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+
+  .step-head .ghost-button {
+    margin-left: auto;
+  }
+
+  .template-badge,
+  .history-badge {
+    order: 3;
+    margin-left: 0;
+  }
+
+  .ghost-button.right {
+    order: 4;
+    width: 100%;
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  .template-file-head {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .history-meta {
+    word-break: keep-all;
   }
 
   .brand-text h1 {

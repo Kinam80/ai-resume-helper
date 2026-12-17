@@ -96,7 +96,10 @@ function detectFromText(text: string): string[] {
     const known = /(지원동기|직무역량|입사\s*후|포부|성장\s*과정|성장\s*배경|실패|극복|협업|갈등|성격|장단점|자기소개|경험|역량|동기|목표)/.test(
       candidate,
     )
-    if (numbered || known) {
+    const sectionOnly = /^(핵심역량|역량|경력|경험|요약|한줄요약|면접|질문|자기소개|자기소개서|날짜|회사|직무|지원직무)$/.test(
+      candidate.replace(/\s/g, ''),
+    )
+    if ((numbered || known) && !sectionOnly) {
       if (!out.includes(candidate)) out.push(candidate)
     }
     if (out.length >= 6) break
